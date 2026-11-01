@@ -16,7 +16,7 @@ const renderOptions = {
     activeFiltering:true,
     dragOptions: {
         cssFilter:[
-            "vjs-delete-button", "vjs-add-button", "vjs-schema-add"
+            ".vjs-delete-button", ".vjs-add-button", ".vjs-schema-add", ".vjs-schema-edit"
         ].join(",")
     },
     plugins:[
@@ -86,20 +86,6 @@ const renderOptions = {
             selector: ".vjs-schema-table-column-edit",
             callback: (params: ModelEventCallbackPayload) => {
                 params.model.setSelection(params.objectInfo.obj);
-            }
-        },
-        {
-            event: EVENT_TAP,
-            selector: ".vjs-schema-delete-vertex",
-            callback: (params: ModelEventCallbackPayload) => {
-                params.model.removeNode(params.objectInfo.obj)
-            }
-        },
-        {
-            event: EVENT_TAP,
-            selector: ".vjs-schema-edit-name",
-            callback: (params: ModelEventCallbackPayload) => {
-                params.model.setSelection(params.objectInfo.obj)
             }
         }
     ]

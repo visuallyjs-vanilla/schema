@@ -1,8 +1,8 @@
-import './schema-builder.css'
+import './schema.css'
 import "@visuallyjs/browser-ui/css/visuallyjs.css";
 
 import renderOptions from "./render-options";
-import {createSurface, MiniviewPlugin, ControlsPlugin} from "@visuallyjs/browser-ui"
+import {createSurface, MiniviewPlugin, ControlsComponent} from "@visuallyjs/browser-ui"
 import modelOptions from "./model-options";
 import {configurePalette} from "./palette";
 import {SchemaInspector} from "./inspector";
@@ -25,19 +25,16 @@ surface.addPlugin({
 
 })
 
-surface.addPlugin({
-    type:ControlsPlugin.type,
-    options:{
-        container: controlsContainer
-    }
-})
+new ControlsComponent(controlsContainer, surface)
 
 configurePalette(paletteContainer, surface)
 new SchemaInspector(surface, inspectorContainer)
 
 surface.model.load({
-    url: "/schema-1.json"
+    url: new URLSearchParams(location.search).get("url") || "/schema-1.json"
 })
 
 
-;(window as any).s = surface
+if (new URLSearchParams(location.search).get("hideRhs") === "true") {
+    app.querySelector<HTMLElement>('.vjs-schema-builder-rhs')!.hidden = true
+}
